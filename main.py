@@ -12,6 +12,7 @@ app = FastAPI()
 sessions: Dict[str, SessionState] = {}
 sessions_lock = asyncio.Lock()
 
+@app.head("/health")
 @app.get("/health")
 async def health():
     return {"status": "ok"}
